@@ -156,14 +156,14 @@ importers:
         specifier: 4.3.0-rc1
         version: 4.3.0-rc1
       marked:
-        specifier: ^8.0.1
-        version: 8.0.1
+        specifier: ^15.0.0
+        version: 15.0.12
       marked-extensions:
         specifier: workspace:^
         version: link:../../packages/marked-extensions
       marked-gfm-heading-id:
-        specifier: ^3.0.8
-        version: 3.2.0(marked@8.0.1)
+        specifier: ^4.0.0
+        version: 4.1.3(marked@15.0.12)
       microcms-client:
         specifier: workspace:^
         version: link:../../packages/microcms-client
@@ -189,9 +189,6 @@ importers:
       '@types/loadjs':
         specifier: ^4.0.2
         version: 4.0.4
-      '@types/marked':
-        specifier: ^5.0.1
-        version: 5.0.2
       tailwindcss:
         specifier: ^3.3.3
         version: 3.4.19(yaml@2.8.2)
@@ -214,12 +211,9 @@ importers:
         specifier: ^11.8.0
         version: 11.11.1
       marked:
-        specifier: ^8.0.1
-        version: 8.0.1
+        specifier: ^15.0.0
+        version: 15.0.12
     devDependencies:
-      '@types/escape-html':
-        specifier: ^1.0.2
-        version: 1.0.4
       '@types/node':
         specifier: ^22.0.0
         version: 22.19.15
@@ -1366,9 +1360,6 @@ packages:
   '@types/debug@4.1.12':
     resolution: {integrity: sha512-vIChWdVG3LG1SMxEvI/AK+FWJthlrqlTu7fbrlywTkkaONwk/UAGaULXRlf8vkzFBLVm0zkMdCquhL5aOjhXPQ==}
 
-  '@types/escape-html@1.0.4':
-    resolution: {integrity: sha512-qZ72SFTgUAZ5a7Tj6kf2SHLetiH5S6f8G5frB2SPQ3EyF02kxdyBFf4Tz4banE3xCgGnKgWLt//a6VuYHKYJTg==}
-
   '@types/estree-jsx@1.0.5':
     resolution: {integrity: sha512-52CcUVNFyfb1A2ALocQw/Dd1BQFNmSdkuC3BkZ6iqhdMfQz7JWOFRuJFloOzjk+6WijU56m9oKXFAXc7o3Towg==}
 
@@ -1386,9 +1377,6 @@ packages:
 
   '@types/loadjs@4.0.4':
     resolution: {integrity: sha512-IrO82vQKb37H9R+CJYoKTJBlMcIcSCA64ZPIBrLScH2vHMgXLnXtLc76PyKKzdbkj/lRLIhoH+fFAZ0UvIP5Dw==}
-
-  '@types/marked@5.0.2':
-    resolution: {integrity: sha512-OucS4KMHhFzhz27KxmWg7J+kIYqyqoW5kdIEI319hqARQQUTqhao3M/F+uFnDXD0Rg72iDDZxZNxq5gvctmLlg==}
 
   '@types/mdast@3.0.15':
     resolution: {integrity: sha512-LnwD+mUEfxWMa1QpDraczIn6k0Ee3SMicuYSSzS6ZYl2gKS09EClnJYGd8Du6rfc5r/GZEk5o1mRb8TaTj03sQ==}
@@ -2418,14 +2406,14 @@ packages:
   markdown-table@3.0.4:
     resolution: {integrity: sha512-wiYz4+JrLyb/DqW2hkFJxP7Vd7JuTDm77fvbM8VfEQdmSMqcImWeeRbHwZjBjIFki/VaMK2BhFi7oUUZeM5bqw==}
 
-  marked-gfm-heading-id@3.2.0:
-    resolution: {integrity: sha512-Xfxpr5lXLDLY10XqzSCA9l2dDaiabQUgtYM9hw8yunyVsB/xYBRpiic6BOiY/EAJw1ik1eWr1ET1HKOAPZBhXg==}
+  marked-gfm-heading-id@4.1.3:
+    resolution: {integrity: sha512-aR0i63LmFbuxU/gAgrgz1Ir+8HK6zAIFXMlckeKHpV+qKbYaOP95L4Ux5Gi+sKmCZU5qnN2rdKpvpb7PnUBIWg==}
     peerDependencies:
-      marked: '>=4 <13'
+      marked: '>=13 <18'
 
-  marked@8.0.1:
-    resolution: {integrity: sha512-eEbeEb/mJwh+sNLEhHOWtxMgjN/NEwZUBs1nkiIH2sTQTq07KmPMQ48ihyvo5+Ya56spVOPhunfGr6406crCVA==}
-    engines: {node: '>= 16'}
+  marked@15.0.12:
+    resolution: {integrity: sha512-8dD6FusOQSrpv9Z1rdNMdlSgQOIP880DHqnohobOmYLElGEqAL/JvxvuxZO16r4HtjTlfPRDC1hbvxC9dPN2nA==}
+    engines: {node: '>= 18'}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -4697,8 +4685,6 @@ snapshots:
     dependencies:
       '@types/ms': 2.1.0
 
-  '@types/escape-html@1.0.4': {}
-
   '@types/estree-jsx@1.0.5':
     dependencies:
       '@types/estree': 1.0.8
@@ -4716,8 +4702,6 @@ snapshots:
   '@types/js-cookie@2.2.7': {}
 
   '@types/loadjs@4.0.4': {}
-
-  '@types/marked@5.0.2': {}
 
   '@types/mdast@3.0.15':
     dependencies:
@@ -5907,12 +5891,12 @@ snapshots:
 
   markdown-table@3.0.4: {}
 
-  marked-gfm-heading-id@3.2.0(marked@8.0.1):
+  marked-gfm-heading-id@4.1.3(marked@15.0.12):
     dependencies:
       github-slugger: 2.0.0
-      marked: 8.0.1
+      marked: 15.0.12
 
-  marked@8.0.1: {}
+  marked@15.0.12: {}
 
   math-intrinsics@1.1.0: {}
 

@@ -1,22 +1,21 @@
-import { MarkedExtension, Renderer } from 'marked';
-
-const renderer = new Renderer();
+import { MarkedExtension } from 'marked';
 
 export const linkCard: MarkedExtension = {
   renderer: {
-    paragraph(text) {
+    paragraph({ text }: { text: string }) {
       if (/^<link-card url=".+?"><\/link-card>$/.test(text)) {
         return text;
       }
 
-      return renderer.paragraph(text);
+      return `<p>${text}</p>`;
     },
-    link(href, title, text) {
+    link({ href, title, text }: { href: string; title?: string | null | undefined; text: string }) {
       if (href === text) {
         return `<link-card url="${href}"></link-card>`;
       }
 
-      return renderer.link(href, title, text);
+      const titleAttr = title ? ` title="${title}"` : '';
+      return `<a href="${href}"${titleAttr}>${text}</a>`;
     },
   },
 };
