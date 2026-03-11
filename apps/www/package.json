@@ -26,8 +26,8 @@
     "marked-extensions": "workspace:^",
     "marked-gfm-heading-id": "^4.0.0",
     "microcms-client": "workspace:^",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tailwind-merge": "^1.14.0"
   },
   "devDependencies": {
