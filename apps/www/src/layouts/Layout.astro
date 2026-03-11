@@ -35,12 +35,11 @@ const { title, openGraph } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"> 
-    <script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-K8S4SGNN6L"></script>
-    <script type="text/partytown">
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-K8S4SGNN6L"></script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-    
       gtag('config', 'G-K8S4SGNN6L');
     </script>
   </head>
