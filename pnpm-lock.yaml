@@ -107,9 +107,9 @@ importers:
       '@cloudflare/workers-types':
         specifier: ^4.20230904.0
         version: 4.20260310.1
-      '@tsconfig/node20':
-        specifier: ^20.1.2
-        version: 20.1.9
+      '@tsconfig/node22':
+        specifier: ^22.0.0
+        version: 22.0.5
       wrangler:
         specifier: ^3.7.0
         version: 3.114.17(@cloudflare/workers-types@4.20260310.1)
@@ -221,13 +221,13 @@ importers:
         specifier: ^1.0.2
         version: 1.0.4
       '@types/node':
-        specifier: ^20.5.9
-        version: 20.19.37
+        specifier: ^22.0.0
+        version: 22.19.15
       tsconfigs:
         specifier: workspace:^
         version: link:../tsconfigs
       typescript:
-        specifier: ^5.2.2
+        specifier: ^5.8.0
         version: 5.9.3
 
   packages/microcms-client:
@@ -237,20 +237,20 @@ importers:
         version: 2.7.0
     devDependencies:
       '@types/node':
-        specifier: ^20.5.9
-        version: 20.19.37
+        specifier: ^22.0.0
+        version: 22.19.15
       tsconfigs:
         specifier: workspace:^
         version: link:../tsconfigs
       typescript:
-        specifier: ^5.2.2
+        specifier: ^5.8.0
         version: 5.9.3
 
   packages/tsconfigs:
     dependencies:
-      '@tsconfig/node20':
-        specifier: ^20.1.2
-        version: 20.1.9
+      '@tsconfig/node22':
+        specifier: ^22.0.0
+        version: 22.0.5
 
 packages:
 
@@ -1342,6 +1342,9 @@ packages:
   '@tsconfig/node20@20.1.9':
     resolution: {integrity: sha512-IjlTv1RsvnPtUcjTqtVsZExKVq+KQx4g5pCP5tI7rAs6Xesl2qFwSz/tPDBC4JajkL/MlezBu3gPUwqRHl+RIg==}
 
+  '@tsconfig/node22@22.0.5':
+    resolution: {integrity: sha512-hLf2ld+sYN/BtOJjHUWOk568dvjFQkHnLNa6zce25GIH+vxKfvTgm3qpaH6ToF5tu/NN0IH66s+Bb5wElHrLcw==}
+
   '@tsconfig/vite-react@2.0.1':
     resolution: {integrity: sha512-Sxt6vfbhgEzV2TH/02wLEiM7RJVYGx1mn2INlzovXS6/Fnm7G+CyOHZUD5c5fOlQvH54LNhdGgfI/9fuK6+kuQ==}
 
@@ -1405,8 +1408,8 @@ packages:
   '@types/node@16.18.126':
     resolution: {integrity: sha512-OTcgaiwfGFBKacvfwuHzzn1KLxH/er8mluiy8/uM3sGXHaRe73RrSIj01jow9t4kJEW633Ov+cOexXeiApTyAw==}
 
-  '@types/node@20.19.37':
-    resolution: {integrity: sha512-8kzdPJ3FsNsVIurqBs7oodNnCEVbni9yUEkaHbgptDACOPW04jimGagZ51E6+lXUwJjgnBw+hyko/lkFWCldqw==}
+  '@types/node@22.19.15':
+    resolution: {integrity: sha512-F0R/h2+dsy5wJAUe3tAU6oqa2qbWY5TpNfL/RGmo1y38hiyO1w3x2jPtt76wmuaJI4DQnOBu21cNXQ2STIUUWg==}
 
   '@types/node@24.12.0':
     resolution: {integrity: sha512-GYDxsZi3ChgmckRT9HPU0WEhKLP08ev/Yfcq2AstjrDASOYCSXeyjDsHg4v5t4jOj7cyDX3vmprafKlWIG9MXQ==}
@@ -4661,6 +4664,8 @@ snapshots:
 
   '@tsconfig/node20@20.1.9': {}
 
+  '@tsconfig/node22@22.0.5': {}
+
   '@tsconfig/vite-react@2.0.1': {}
 
   '@types/acorn@4.0.6':
@@ -4732,7 +4737,7 @@ snapshots:
 
   '@types/node@16.18.126': {}
 
-  '@types/node@20.19.37':
+  '@types/node@22.19.15':
     dependencies:
       undici-types: 6.21.0
 
@@ -4755,7 +4760,7 @@ snapshots:
 
   '@types/sax@1.2.7':
     dependencies:
-      '@types/node': 20.19.37
+      '@types/node': 22.19.15
 
   '@types/trusted-types@2.0.7': {}
 

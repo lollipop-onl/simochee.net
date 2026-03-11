@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@tsconfig/node20": "^20.1.2"
+    "@tsconfig/node22": "^22.0.0"
   }
 }

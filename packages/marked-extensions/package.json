@@ -15,8 +15,8 @@
   },
   "devDependencies": {
     "@types/escape-html": "^1.0.2",
-    "@types/node": "^20.5.9",
+    "@types/node": "^22.0.0",
     "tsconfigs": "workspace:^",
-    "typescript": "^5.2.2"
+    "typescript": "^5.8.0"
   }
 }
