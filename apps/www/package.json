@@ -17,9 +17,9 @@
     "@astrojs/tailwind": "^5.0.0",
     "astro": "^3.0.12",
     "astro-robots-txt": "^1.0.0",
-    "dayjs": "^1.11.9",
+    "dayjs": "^1.11.13",
     "digital-agency-design-system": "workspace:^",
-    "highlight.js": "^11.8.0",
+    "highlight.js": "^11.11.0",
     "lit": "^2.8.0",
     "loadjs": "4.3.0-rc1",
     "marked": "^15.0.0",
@@ -28,7 +28,7 @@
     "microcms-client": "workspace:^",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwind-merge": "^1.14.0"
+    "tailwind-merge": "^3.0.0"
   },
   "devDependencies": {
     "@iconify-json/carbon": "^1.1.21",

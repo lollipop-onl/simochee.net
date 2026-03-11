@@ -10,7 +10,7 @@
     "dev": "pnpm build --watch"
   },
   "dependencies": {
-    "highlight.js": "^11.8.0",
+    "highlight.js": "^11.11.0",
     "marked": "^15.0.0"
   },
   "devDependencies": {
