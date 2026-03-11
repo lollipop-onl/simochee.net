@@ -1,7 +1,6 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
-import * as profile from '@content/profile.md';
 import Markdown from '@components/Markdown.astro';
 
 const { data, body } = await getEntry('profile', 'me');
@@ -11,15 +10,13 @@ const { data, body } = await getEntry('profile', 'me');
   <div class="prose">
     <h1>プロフィール</h1>
   </div>
-  <div
-    class="flex flex-col items-center gap-x-6 gap-y-3 mb-8 md:flex-row"
-  >
+  <div class="mb-8 flex flex-col items-center gap-x-6 gap-y-3 md:flex-row">
     <img
-      class="w-32 aspect-square rounded"
+      class="aspect-square w-32 rounded"
       src={data.avatarUrl}
       alt="しもちぃのアバター画像"
     />
-    <div class="grid gap-y-1 md:text-left text-center">
+    <div class="grid gap-y-1 text-center md:text-left">
       <p class="text-xl font-medium">{data.name}</p>
       <p class="text-description text-sm">{data.role}</p>
     </div>

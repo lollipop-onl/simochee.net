@@ -8,22 +8,21 @@ import PageHeading from '@components/PageHeading.astro';
 const { contents, totalCount } = await getBlogEntities();
 ---
 
-<Layout
-  title='ブログ'
-  openGraph={{ type: 'blog' }}
->
-  <Breadcrumbs items={[{ title: 'ブログ'}]} />
-  <PageHeading title='ブログ' description={`${totalCount}件の記事`} />
-  <ul class="grid gap-8 mt-8">
-    {contents.map(({ id, category, title, publishedAt }) => (
-      <li>
-        <ArticleCard 
-          href={`/blog/${id}/`}
-          title={title}
-          category={category?.name || '未分類'}
-          datetime={publishedAt}
-        />
-      </li>
-    ))}
+<Layout title="ブログ" openGraph={{ type: 'blog' }}>
+  <Breadcrumbs items={[{ title: 'ブログ' }]} />
+  <PageHeading title="ブログ" description={`${totalCount}件の記事`} />
+  <ul class="mt-8 grid gap-8">
+    {
+      contents.map(({ id, category, title, publishedAt }) => (
+        <li>
+          <ArticleCard
+            href={`/blog/${id}/`}
+            title={title}
+            category={category?.name || '未分類'}
+            datetime={publishedAt}
+          />
+        </li>
+      ))
+    }
   </ul>
 </Layout>

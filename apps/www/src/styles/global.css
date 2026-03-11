@@ -1,0 +1,398 @@
+@import 'tailwindcss';
+@import 'highlight.js/styles/github.css';
+
+@config "../../tailwind.config.ts";
+
+@theme {
+  --font-sans: 'IBM Plex Sans JP', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', monospace;
+
+  --breakpoint-md: 768px;
+
+  --text-4xl: 2.25rem;
+  --text-3xl: 2rem;
+  --text-2xl: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --text-2xs: 0.625rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --leading-sm: 1.4;
+  --leading-md: 1.5;
+  --leading-lg: 1.7;
+
+  --tracking-sm: 0.02em;
+  --tracking-md: 0.04em;
+
+  --radius: 4px;
+  --radius-none: 0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --color-white: #ffffff;
+
+  --color-sea-1200: #00004f;
+  --color-sea-1100: #000060;
+  --color-sea-1000: #000071;
+  --color-sea-900: #000082;
+  --color-sea-800: #0017c1;
+  --color-sea-700: #0031d8;
+  --color-sea-600: #1a3ee8;
+  --color-sea-500: #264af4;
+  --color-sea-400: #4929f5;
+  --color-sea-300: #7096f8;
+  --color-sea-200: #9db7f9;
+  --color-sea-100: #c5d7fb;
+  --color-sea-50: #e8f1fe;
+
+  --color-sumi-1200: #000000;
+  --color-sumi-1100: #080808;
+  --color-sumi-1000: #111111;
+  --color-sumi-900: #1a1a1c;
+  --color-sumi-800: #414143;
+  --color-sumi-700: #626264;
+  --color-sumi-600: #757578;
+  --color-sumi-500: #949497;
+  --color-sumi-400: #b4b4b7;
+  --color-sumi-300: #d8d8db;
+  --color-sumi-200: #e8e8eb;
+  --color-sumi-100: #f1f1f4;
+  --color-sumi-50: #f8f8fb;
+
+  --color-forest-1200: #032213;
+  --color-forest-1100: #08351f;
+  --color-forest-1000: #0c472a;
+  --color-forest-900: #115a36;
+  --color-forest-800: #197a4b;
+  --color-forest-700: #1d8b56;
+  --color-forest-600: #259d63;
+  --color-forest-500: #2cac6e;
+  --color-forest-400: #51b883;
+  --color-forest-300: #71c598;
+  --color-forest-200: #9bd4b5;
+  --color-forest-100: #c2e5d1;
+  --color-forest-50: #e6f5ec;
+
+  --color-wood-1200: #662e00;
+  --color-wood-1100: #833b00;
+  --color-wood-1000: #9c4600;
+  --color-wood-900: #b65200;
+  --color-wood-800: #c16800;
+  --color-wood-700: #c87504;
+  --color-wood-600: #cd820a;
+  --color-wood-500: #d18d0f;
+  --color-wood-400: #d69c2b;
+  --color-wood-300: #dcac4d;
+  --color-wood-200: #e1c383;
+  --color-wood-100: #e7d8b9;
+  --color-wood-50: #f3eee5;
+
+  --color-sun-1200: #640101;
+  --color-sun-1100: #890101;
+  --color-sun-1000: #af0000;
+  --color-sun-900: #d50000;
+  --color-sun-800: #ec0000;
+  --color-sun-700: #fa1606;
+  --color-sun-600: #ff220d;
+  --color-sun-500: #ff4b36;
+  --color-sun-400: #ff5838;
+  --color-sun-300: #ff7b5c;
+  --color-sun-200: #ffa28b;
+  --color-sun-100: #ffc8b8;
+  --color-sun-50: #ffe7e6;
+}
+
+/* Semantic color utilities */
+@utility text-body {
+  color: var(--color-sumi-900);
+}
+@utility text-description {
+  color: var(--color-sumi-700);
+}
+@utility text-placeholder {
+  color: var(--color-sumi-600);
+}
+@utility text-on-fill {
+  color: var(--color-white);
+}
+@utility text-link {
+  color: var(--color-sea-800);
+}
+@utility text-hover {
+  color: var(--color-sea-900);
+}
+@utility text-active {
+  color: var(--color-sea-900);
+}
+@utility text-visited {
+  color: var(--color-sea-900);
+}
+@utility text-alert {
+  color: var(--color-sun-800);
+}
+@utility text-disabled {
+  color: var(--color-sumi-500);
+}
+
+@utility icon-label {
+  color: var(--color-sumi-900);
+}
+@utility icon-active {
+  color: var(--color-sea-800);
+}
+@utility icon-alert {
+  color: var(--color-sun-800);
+}
+@utility icon-disabled {
+  color: var(--color-sumi-500);
+}
+
+@utility button-normal {
+  background-color: var(--color-sea-800);
+}
+@utility button-disabled {
+  background-color: var(--color-sumi-500);
+}
+
+@utility bg-primary {
+  background-color: var(--color-white);
+}
+@utility bg-secondary {
+  background-color: var(--color-sumi-100);
+}
+@utility bg-tertiary {
+  background-color: var(--color-sumi-50);
+}
+
+@utility border-field {
+  border-color: var(--color-sumi-900);
+}
+@utility border-divider {
+  border-color: var(--color-sumi-300);
+}
+@utility border-focused {
+  border-color: var(--color-wood-600);
+}
+@utility border-selected {
+  border-color: var(--color-sea-800);
+}
+@utility border-alert {
+  border-color: var(--color-sun-800);
+}
+@utility border-disabled {
+  border-color: var(--color-sumi-300);
+}
+
+/* Typography (prose) customizations */
+.prose {
+  word-break: break-word;
+  letter-spacing: var(--tracking-md);
+
+  & h1 {
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-md);
+
+    @media (min-width: 768px) {
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--leading-sm);
+    }
+  }
+
+  & h2 {
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-md);
+
+    @media (min-width: 768px) {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-weight-regular);
+    }
+  }
+
+  & h3 {
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-md);
+
+    @media (min-width: 768px) {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-regular);
+    }
+  }
+
+  & h4 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-md);
+
+    @media (min-width: 768px) {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-regular);
+    }
+  }
+
+  & h5 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: var(--text-md);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-lg);
+
+    @media (min-width: 768px) {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--leading-md);
+    }
+  }
+
+  & p {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    line-height: var(--leading-lg);
+  }
+
+  & b {
+    font-weight: var(--font-weight-bold);
+  }
+
+  & a {
+    color: var(--color-sea-800);
+    text-decoration: underline;
+
+    &:hover,
+    &:active,
+    &:visited {
+      color: var(--color-sea-900);
+    }
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  & blockquote {
+    border-left-width: 4px;
+    border-color: var(--color-wood-600);
+    padding-inline: 1.25rem;
+    padding-block: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-sumi-700);
+
+    & > p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  & :where(p, li) > code {
+    background-color: var(--color-sumi-100);
+    border-radius: var(--radius-sm);
+    padding-inline: 0.5rem;
+    padding-block: 0.25rem;
+    font-family: var(--font-mono);
+  }
+
+  & :is(ul, ol) {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+    padding-left: 2em;
+  }
+
+  & li > :is(ul, ol) {
+    margin-bottom: 0;
+  }
+  & ul {
+    list-style-type: disc;
+  }
+  & ol {
+    list-style-type: decimal;
+  }
+  & li > ol {
+    list-style-type: lower-alpha;
+  }
+
+  & .embed-youtube {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  & .embed-figma {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  & .embed-stackblitz {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  & .code-block {
+    display: grid;
+    place-items: start;
+    overflow: hidden;
+    background-color: var(--color-sumi-50);
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+    word-break: break-all;
+  }
+
+  & .code-block .scroller {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    width: 100%;
+    overflow: auto;
+  }
+
+  & .code-block .scroller > .gap {
+    display: block;
+    width: 0.75rem;
+    height: 100%;
+  }
+
+  & .code-block pre {
+    padding-block: 1.25rem;
+    font-family: var(--font-mono);
+  }
+
+  & .code-block .label {
+    display: inline-flex;
+    background-color: var(--color-sumi-700);
+    padding-left: 1rem;
+    padding-right: 0.5rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: -8px;
+    margin-right: 1.25rem;
+    border-bottom-right-radius: var(--radius-sm);
+    color: var(--color-white);
+    font-size: var(--text-sm);
+  }
+
+  & link-card {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  & :where(p, li) > link-card {
+    display: inline;
+    margin-bottom: 0;
+  }
+}

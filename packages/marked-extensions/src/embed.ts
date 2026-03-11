@@ -1,6 +1,4 @@
-import { TokenizerAndRendererExtension, Renderer } from 'marked';
-
-const renderer = new Renderer();
+import { type TokenizerAndRendererExtension } from 'marked';
 
 const renderIFrame = (input: string): string => {
   const url = new URL(input);
@@ -56,7 +54,7 @@ export const embed: TokenizerAndRendererExtension = {
     try {
       return renderIFrame(token.url);
     } catch {
-      return renderer.link(token.url, null, token.url);
+      return `<a href="${token.url}">${token.url}</a>`;
     }
   },
 };

@@ -24,11 +24,11 @@ hljs.registerLanguage('shell', shell);
 
 export const codeBlock = {
   renderer: {
-    code(code, info = '', escaped) {
-      const [language, fileName = ''] = info.split(':');
+    code({ text, lang = '' }: { text: string; lang?: string }) {
+      const [language, fileName = ''] = lang.split(':');
       const highlighted = language
-        ? hljs.highlight(code, { language }).value
-        : code;
+        ? hljs.highlight(text, { language }).value
+        : text;
 
       return `
         <div class="code-block">

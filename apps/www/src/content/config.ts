@@ -1,8 +1,9 @@
 import { z, defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
 
 export const collections = {
   profile: defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.md', base: './src/content/profile' }),
     schema: z.object({
       name: z.string(),
       role: z.string(),
@@ -10,7 +11,7 @@ export const collections = {
     }),
   }),
   tools: defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.mdx', base: './src/content/tools' }),
     schema: z.object({
       published: z.boolean().optional(),
       title: z.string(),

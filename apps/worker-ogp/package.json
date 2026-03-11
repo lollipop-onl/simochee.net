@@ -5,16 +5,16 @@
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
-    "deploy": "wrangler publish $npm_package_main",
+    "deploy": "wrangler deploy $npm_package_main",
     "dev": "wrangler dev $npm_package_main"
   },
   "dependencies": {
-    "cheerio": "1.0.0-rc.12",
-    "hono": "^3.5.8"
+    "cheerio": "^1.0.0",
+    "hono": "^4.7.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20230904.0",
-    "@tsconfig/node20": "^20.1.2",
-    "wrangler": "^3.7.0"
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@tsconfig/node22": "^22.0.0",
+    "wrangler": "^4.0.0"
   }
 }
