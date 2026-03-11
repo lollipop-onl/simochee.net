@@ -9,7 +9,15 @@ export const linkCard: MarkedExtension = {
 
       return `<p>${text}</p>`;
     },
-    link({ href, title, text }: { href: string; title?: string | null | undefined; text: string }) {
+    link({
+      href,
+      title,
+      text,
+    }: {
+      href: string;
+      title?: string | null | undefined;
+      text: string;
+    }) {
       if (href === text) {
         return `<link-card url="${href}"></link-card>`;
       }

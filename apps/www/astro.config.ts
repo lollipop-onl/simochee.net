@@ -6,11 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://simochee.net',
-  integrations: [
-    mdx(),
-    react(),
-    sitemap(),
-  ],
+  integrations: [mdx(), react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

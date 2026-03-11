@@ -11,12 +11,18 @@ export function LinkCard({ url }: { url: string }) {
   const [data, setData] = useState<OgpData | undefined>();
 
   const domain = (() => {
-    try { return new URL(url).hostname; } catch { return ''; }
+    try {
+      return new URL(url).hostname;
+    } catch {
+      return '';
+    }
   })();
 
   useEffect(() => {
     const fetchInfo = async () => {
-      const workerEndpoint = new URL(import.meta.env.PUBLIC_WORKER_OGP_ENDPOINT);
+      const workerEndpoint = new URL(
+        import.meta.env.PUBLIC_WORKER_OGP_ENDPOINT,
+      );
       const target = new URL(url);
       target.hash = '';
       workerEndpoint.searchParams.append('url', target.toString());
@@ -29,7 +35,11 @@ export function LinkCard({ url }: { url: string }) {
   }, [url]);
 
   if (!data) {
-    return <a href={url} target="_blank" rel="noopener noreferrer">{url}</a>;
+    return (
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        {url}
+      </a>
+    );
   }
 
   return (
@@ -48,9 +58,7 @@ export function LinkCard({ url }: { url: string }) {
                 src={`https://www.google.com/s2/favicons?domain=${domain}`}
                 alt=""
               />
-              <span className="leading-md">
-                {data.siteName || domain}
-              </span>
+              <span className="leading-md">{data.siteName || domain}</span>
             </span>
             <span className="text-md text-body mt-2 line-clamp-2 font-medium">
               {data.title}

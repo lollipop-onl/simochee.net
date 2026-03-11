@@ -10,14 +10,26 @@ type Props = {
 const { href, title, category, datetime } = Astro.props;
 ---
 
-<a class="block rounded-md p-5 border border-divider bg-tertiary hover:bg-secondary" href={href}>
+<a
+  class="border-divider bg-tertiary hover:bg-secondary block rounded-md border p-5"
+  href={href}
+>
   <div class="grid gap-2">
-    {category && <span class="text-description font-medium text-sm">{category}</span>}
+    {
+      category && (
+        <span class="text-description text-sm font-medium">{category}</span>
+      )
+    }
     <h2 class="text-lg">{title}</h2>
-    {datetime && (
-      <time class="text-description text-xs" datetime={dayjs(datetime).format('YYYY-MM-DD')}>
-      {dayjs(datetime).format('YYYY年M月D日')}
-      </time>
-    )}
+    {
+      datetime && (
+        <time
+          class="text-description text-xs"
+          datetime={dayjs(datetime).format('YYYY-MM-DD')}
+        >
+          {dayjs(datetime).format('YYYY年M月D日')}
+        </time>
+      )
+    }
   </div>
 </a>

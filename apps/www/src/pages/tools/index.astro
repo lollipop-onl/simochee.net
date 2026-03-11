@@ -5,23 +5,30 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 import PageHeading from '@components/PageHeading.astro';
 import ToolCard from '@components/ToolCard.astro';
 
-const collection = await getCollection('tools', ({ data }) => import.meta.env.DEV || data.published);
+const collection = await getCollection(
+  'tools',
+  ({ data }) => import.meta.env.DEV || data.published,
+);
 ---
 
-<Layout
-  title="ツール"
->
-  <Breadcrumbs items={[{ title: 'ツール'}]} />
-  <PageHeading title='ツール' />
-  {collection.length ? (
-    <ul class="grid gap-8 mt-8">
-    {collection.map(({ id, data }) => (
-    <li>
-      <ToolCard slug={id} title={data.title} description={data.description} />
-      </li>    
-    ))}
-    </ul>
-  ) : (
-    <p class="mt-8 text-description">公開中のツールはありません</p>
-  )}
+<Layout title="ツール">
+  <Breadcrumbs items={[{ title: 'ツール' }]} />
+  <PageHeading title="ツール" />
+  {
+    collection.length ? (
+      <ul class="mt-8 grid gap-8">
+        {collection.map(({ id, data }) => (
+          <li>
+            <ToolCard
+              slug={id}
+              title={data.title}
+              description={data.description}
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-description mt-8">公開中のツールはありません</p>
+    )
+  }
 </Layout>

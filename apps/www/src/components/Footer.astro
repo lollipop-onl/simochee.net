@@ -2,14 +2,16 @@
 import { SITE_ICON, SITE_NAME } from '@constants';
 ---
 
-<footer class="bg-tertiary py-12 px-4">
-  <div class="max-w-5xl mx-auto">
-    <div class="flex items-center justify-between flex-col md:flex-row">
-      <div class="grid place-items-center gap-2 grid-flow-col font-medium">
-        <span class={`w-6 h-6 ${SITE_ICON}`} />
+<footer class="bg-tertiary px-4 py-12">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex flex-col items-center justify-between md:flex-row">
+      <div class="grid grid-flow-col place-items-center gap-2 font-medium">
+        <span class={`w-6 h-6 ${SITE_ICON}`}></span>
         {SITE_NAME}
       </div>
-      <p class="text-description text-sm">このサイトでは Google Analytics による計測を行っています</p>
+      <p class="text-description text-sm">
+        このサイトでは Google Analytics による計測を行っています
+      </p>
     </div>
   </div>
 </footer>

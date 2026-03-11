@@ -1,17 +1,19 @@
 ---
-import type { GetStaticPaths } from "astro";
+import type { GetStaticPaths } from 'astro';
 import { getCollection, getEntry, render } from 'astro:content';
-import Layout from "@layouts/Layout.astro";
+import Layout from '@layouts/Layout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import PageHeading from '@components/PageHeading.astro';
 
 export const getStaticPaths = (async () => {
   const collection = await getCollection('tools');
 
-  return collection.filter(({ data }) => data.published).map(({ id, data }) => ({
-    params: { slug: id },
-    props: { id, frontmatter: data },
-  }));
+  return collection
+    .filter(({ data }) => data.published)
+    .map(({ id, data }) => ({
+      params: { slug: id },
+      props: { id, frontmatter: data },
+    }));
 }) satisfies GetStaticPaths;
 
 type Props = {
@@ -26,12 +28,14 @@ if (!entry) throw new Error(`Tool entry not found: ${id}`);
 const { Content } = await render(entry);
 ---
 
-<Layout
-  title={frontmatter.title}
-  openGraph={{ type: 'article' }}
->
-  <Breadcrumbs items={[{ title: 'ツール', href: '/tools/'}, {title: frontmatter.title}]} />
-  <PageHeading title={frontmatter.title} description={frontmatter.description} />
+<Layout title={frontmatter.title} openGraph={{ type: 'article' }}>
+  <Breadcrumbs
+    items={[{ title: 'ツール', href: '/tools/' }, { title: frontmatter.title }]}
+  />
+  <PageHeading
+    title={frontmatter.title}
+    description={frontmatter.description}
+  />
   <div class="prose">
     <Content />
   </div>

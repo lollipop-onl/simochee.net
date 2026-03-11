@@ -5,13 +5,19 @@ import { SITE_ICON, SITE_NAME } from '@constants';
 <header class="px-4">
   <div class="mx-auto max-w-6xl py-4">
     <div class="flex items-center justify-between">
-      <a href="/" class="text-lg font-medium grid place-items-center grid-flow-col gap-2">
-        <span class={`w-8 h-8 ${SITE_ICON}`} />
+      <a
+        href="/"
+        class="grid grid-flow-col place-items-center gap-2 text-lg font-medium"
+      >
+        <span class={`w-8 h-8 ${SITE_ICON}`}></span>
         {SITE_NAME}
       </a>
-      <nav class="grid place-items-center grid-flow-col gap-2">
-        <a class="grid gap-2 place-items-center grid-flow-col font-medium hover:underline px-2" href="https://github.com/lollipop-onl/simochee.net">
-          <span class="w-6 h-6 icon-[carbon--logo-github]" />
+      <nav class="grid grid-flow-col place-items-center gap-2">
+        <a
+          class="grid grid-flow-col place-items-center gap-2 px-2 font-medium hover:underline"
+          href="https://github.com/lollipop-onl/simochee.net"
+        >
+          <span class="icon-[carbon--logo-github] h-6 w-6"></span>
           GitHub
         </a>
       </nav>
