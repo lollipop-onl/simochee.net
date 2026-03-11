@@ -15,9 +15,9 @@ const collection = await getCollection('tools', ({ data }) => import.meta.env.DE
   <PageHeading title='ツール' />
   {collection.length ? (
     <ul class="grid gap-8 mt-8">
-    {collection.map(({ slug, data }) => (
+    {collection.map(({ id, data }) => (
     <li>
-      <ToolCard slug={slug} title={data.title} description={data.description} />
+      <ToolCard slug={id} title={data.title} description={data.description} />
       </li>    
     ))}
     </ul>

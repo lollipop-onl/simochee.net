@@ -1,40 +1,36 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getCollection, type CollectionEntry, getEntryBySlug } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import Layout from "@layouts/Layout.astro";
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import PageHeading from '@components/PageHeading.astro';
 
 export const getStaticPaths = (async () => {
   const collection = await getCollection('tools');
-  
-  return await Promise.all(collection.filter(({ data }) => data.published).map(async ({ slug, data }) => ({
-    params: {
-      slug
-    },
-    props: {
-      slug,
-      frontmatter: data,
-    }
-  })))
+
+  return collection.filter(({ data }) => data.published).map(({ id, data }) => ({
+    params: { slug: id },
+    props: { id, frontmatter: data },
+  }));
 }) satisfies GetStaticPaths;
 
 type Props = {
-  slug: CollectionEntry<'tools'>['slug'];
-  frontmatter: CollectionEntry<'tools'>['data'];
+  id: string;
+  frontmatter: { title: string; description?: string };
 };
 
-const { slug, frontmatter } = Astro.props;
+const { id, frontmatter } = Astro.props;
 
-const entry = await getEntryBySlug('tools', slug);
-const { Content } = await entry.render();
+const entry = await getEntry('tools', id);
+if (!entry) throw new Error(`Tool entry not found: ${id}`);
+const { Content } = await render(entry);
 ---
 
 <Layout
   title={frontmatter.title}
   openGraph={{ type: 'article' }}
 >
-  <Breadcrumbs items={[{ title: 'ツール', href: '/tools/'}, {title:frontmatter.title}]} />
+  <Breadcrumbs items={[{ title: 'ツール', href: '/tools/'}, {title: frontmatter.title}]} />
   <PageHeading title={frontmatter.title} description={frontmatter.description} />
   <div class="prose">
     <Content />

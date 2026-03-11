@@ -1,7 +1,6 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
-import * as profile from '@content/profile.md';
 import Markdown from '@components/Markdown.astro';
 
 const { data, body } = await getEntry('profile', 'me');
