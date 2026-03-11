@@ -13,7 +13,6 @@ const marked = new Marked({
   breaks: true,
   extensions: [imageWithSize, embed],
   walkTokens(token) {
-    // ol の初期値を常に 0 からにする
     if (token.type === 'list') {
       token.start = undefined;
     }
@@ -22,15 +21,33 @@ const marked = new Marked({
 
 marked.use(linkCard, codeBlock, gfmHeadingId());
 
-const html = marked.parse(content ?? '');
+const html = await marked.parse(content ?? '');
 ---
 
 <script>
-  import { LinkCard } from '@components/LinkCard';
-  import { TwitterWidget } from '@components/TwitterWidget';
+  import { createRoot } from 'react-dom/client';
+  import { createElement } from 'react';
+  import { LinkCard } from './LinkCard';
+  import { TwitterWidget } from './TwitterWidget';
 
-  customElements.define('link-card', LinkCard);
-  customElements.define('twitter-widget', TwitterWidget);
+  class LinkCardElement extends HTMLElement {
+    connectedCallback() {
+      const url = this.getAttribute('url') || '';
+      const root = createRoot(this);
+      root.render(createElement(LinkCard, { url }));
+    }
+  }
+
+  class TwitterWidgetElement extends HTMLElement {
+    connectedCallback() {
+      const tweetId = this.getAttribute('tweetid') || '';
+      const root = createRoot(this);
+      root.render(createElement(TwitterWidget, { tweetId }));
+    }
+  }
+
+  customElements.define('link-card', LinkCardElement);
+  customElements.define('twitter-widget', TwitterWidgetElement);
 </script>
 
 <div set:html={html} />
